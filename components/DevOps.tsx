@@ -1,135 +1,159 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { User, Server, CheckCircle2, Play, GitBranch, Cloud } from "lucide-react";
-import { GithubIcon as Github } from "@/components/Icons";
+import { GitBranch, Server, ShieldCheck, Container, Cloud, TerminalSquare, ArrowRight } from "lucide-react";
+import { SectionHeader } from "./SectionHeader";
+import { profile } from "@/data/profile";
+import { linuxToolbelt } from "@/data/skills";
 
 export function DevOps() {
-  const steps = [
-    { icon: <User className="w-5 h-5" />, label: "Developer", desc: "Writes Code" },
-    { icon: <Github className="w-5 h-5" />, label: "GitHub", desc: "Version Control" },
-    { icon: <Play className="w-5 h-5" />, label: "Actions", desc: "CI/CD Pipeline" },
-    { icon: <Server className="w-5 h-5" />, label: "Docker", desc: "Containerization" },
-    { icon: <CheckCircle2 className="w-5 h-5" />, label: "Testing", desc: "Automated Tests" },
-    { icon: <Cloud className="w-5 h-5" />, label: "Cloud", desc: "Deployment (AWS)" }
+  const pipelineSteps = [
+    { icon: <GitBranch className="w-4 h-4" />, label: "Git Push", sub: "main branch" },
+    { icon: <TerminalSquare className="w-4 h-4" />, label: "GH Actions", sub: "ssh-action" },
+    { icon: <Container className="w-4 h-4" />, label: "Docker", sub: "3-stage Alpine" },
+    { icon: <Server className="w-4 h-4" />, label: "Amazon ECR", sub: "image registry" },
+    { icon: <Cloud className="w-4 h-4" />, label: "AWS EC2", sub: "Compose :80" },
+    { icon: <ShieldCheck className="w-4 h-4" />, label: "Verify", sub: "health & logs" },
   ];
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: { staggerChildren: 0.15 }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, scale: 0.8, y: 20 },
-    show: { opacity: 1, scale: 1, y: 0 }
-  };
+  const opsHighlights = [
+    {
+      title: "Multi-Cloud Deployments",
+      items: [
+        "AWS EC2 (Ubuntu 24.04) with Security Groups, Python 3.12 venv & Gunicorn-ready Django",
+        "GCP Compute Engine running Docker Compose (PostGIS 16 + Redis 7 with healthchecks)",
+        "kOps multi-node Kubernetes cluster lab (us-east-1a, 2× t2.medium, S3 state store)",
+      ],
+    },
+    {
+      title: "Application Security Hardening",
+      items: [
+        "Open Redirect prevention via url_has_allowed_host_and_scheme in security_utils.py",
+        "Closed order IDOR, removed UPI payment spoofing, & constant-time OTP checks",
+        "Private KYC file caching (Cache-Control: private, no-store) & .gitignore secrets hygiene",
+      ],
+    },
+  ];
 
   return (
-    <section id="devops" className="py-24 relative overflow-hidden">
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-3/4 h-64 bg-indigo-500/5 rounded-full blur-3xl" />
-      </div>
+    <section id="devops" className="py-24 relative">
+      <div className="container mx-auto px-6 md:px-12 max-w-6xl">
+        <SectionHeader
+          index="05"
+          eyebrow="Cloud, Ops & Security"
+          title="Deployment & reliability"
+          italicWord="in practice"
+          description="From multi-stage Alpine images and kOps labs to Linux diagnostics and backend vulnerability fixes."
+        />
 
-      <div className="container mx-auto px-6 md:px-12 relative z-10">
-        <div className="mb-16 md:text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="space-y-2 flex flex-col md:items-center"
-          >
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight">DevOps & Infrastructure</h2>
-            <div className="w-12 h-1 bg-foreground rounded-full"></div>
-            <p className="text-muted-foreground mt-4 max-w-2xl mx-auto text-lg">
-              Passionate about automating workflows and building scalable deployment pipelines.
-            </p>
-          </motion.div>
+        {/* Shipped CI/CD Pipeline */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.45 }}
+          className="rounded-lg bg-[#121210] border border-[#262520] p-6 sm:p-8 mb-6"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <h3 className="text-lg font-semibold text-[#F3EFE6]">
+                Portfolio Delivery Pipeline
+              </h3>
+              <p className="font-mono text-[11px] text-[#8E8A7F] mt-0.5">
+                Live workflow running this site · .github/workflows/deploy.yml + Dockerfile + compose.yaml
+              </p>
+            </div>
+            <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] px-2.5 py-1 rounded bg-[#34C759]/10 border border-[#34C759]/30 text-[#7CE599]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34C759]" />
+              Live on EC2
+            </span>
+          </div>
+
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:flex lg:flex-row lg:items-stretch gap-3 lg:gap-1.5">
+            {pipelineSteps.map((step, i) => (
+              <div key={step.label} className="contents lg:flex lg:flex-1 lg:items-center lg:gap-1.5 min-w-0">
+                <div className="w-full h-full p-4 rounded-md bg-[#171714] border border-[#2B2923] hover:border-[#D9A043]/40 transition-colors flex flex-col justify-between gap-2.5 min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[#D9A043]">{step.icon}</span>
+                    <span className="font-mono text-[10px] text-[#9C978B]">0{i + 1}</span>
+                  </div>
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-[#F3EFE6] truncate">{step.label}</div>
+                    <div className="font-mono text-[10px] text-[#9C978B] mt-0.5 truncate">{step.sub}</div>
+                  </div>
+                </div>
+                {i < pipelineSteps.length - 1 && (
+                  <ArrowRight
+                    className="hidden lg:block w-3.5 h-3.5 text-[#7E796D] flex-shrink-0"
+                    aria-hidden="true"
+                  />
+                )}
+              </div>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Dual Ops / Security Breakdown */}
+        <div className="grid md:grid-cols-2 gap-6 mb-6">
+          {opsHighlights.map((block, idx) => (
+            <motion.div
+              key={block.title}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.4, delay: idx * 0.08 }}
+              className="rounded-lg bg-[#121210] border border-[#262520] p-6 sm:p-7 space-y-4"
+            >
+              <h3 className="text-lg font-semibold text-[#F3EFE6]">{block.title}</h3>
+              <ul className="space-y-3">
+                {block.items.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 text-sm text-[#B7B2A6] leading-relaxed"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#D9A043] mt-2 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </motion.div>
+          ))}
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="max-w-5xl mx-auto"
-        >
-          {/* Desktop Pipeline */}
-          <div className="hidden md:flex items-center justify-between relative p-12 glass rounded-3xl border border-white/5">
-            {/* Connecting Line */}
-            <div className="absolute top-1/2 left-16 right-16 h-0.5 bg-white/10 -translate-y-1/2 z-0 overflow-hidden">
-              <motion.div 
-                className="h-full bg-foreground"
-                initial={{ width: "0%" }}
-                whileInView={{ width: "100%" }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
-              />
+        {/* Toolbelt & Currently Learning */}
+        <div className="rounded-lg bg-[#121210] border border-[#262520] p-5 sm:p-6 grid lg:grid-cols-12 gap-6 items-start">
+          <div className="lg:col-span-7 space-y-2.5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9C978B]">
+              Verified Practices &amp; Diagnostics
             </div>
-            
-            {steps.map((step, idx) => (
-              <motion.div 
-                key={idx} 
-                variants={itemVariants}
-                className="relative z-10 flex flex-col items-center gap-4 bg-background p-2 rounded-xl"
-              >
-                <div className="w-16 h-16 rounded-2xl glass border border-white/10 flex items-center justify-center text-foreground hover:scale-110 transition-transform cursor-default shadow-lg">
-                  {step.icon}
-                </div>
-                <div className="text-center">
-                  <div className="font-bold text-sm">{step.label}</div>
-                  <div className="text-xs text-muted-foreground">{step.desc}</div>
-                </div>
-              </motion.div>
-            ))}
+            <div className="flex flex-wrap gap-1.5">
+              {linuxToolbelt.map((tag) => (
+                <span
+                  key={tag}
+                  className="font-mono text-[10.5px] px-2.5 py-1 rounded bg-[#181815] border border-[#2A2822] text-[#C9C3B6]"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
           </div>
 
-          {/* Mobile Pipeline */}
-          <div className="md:hidden flex flex-col items-center gap-8 relative p-8 glass rounded-3xl border border-white/5">
-            {/* Connecting Line */}
-            <div className="absolute top-16 bottom-16 left-1/2 w-0.5 bg-white/10 -translate-x-1/2 z-0 overflow-hidden">
-              <motion.div 
-                className="w-full bg-foreground"
-                initial={{ height: "0%" }}
-                whileInView={{ height: "100%" }}
-                viewport={{ once: true }}
-                transition={{ duration: 1.5, ease: "easeInOut", delay: 0.5 }}
-              />
+          <div className="lg:col-span-5 lg:border-l lg:border-[#24231E] lg:pl-6 space-y-2.5">
+            <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D9A043]">
+              Currently Learning
             </div>
-
-            {steps.map((step, idx) => (
-              <motion.div 
-                key={idx} 
-                variants={itemVariants}
-                className="relative z-10 flex items-center gap-6 w-full max-w-[250px] bg-background p-2 rounded-xl"
-              >
-                <div className="w-14 h-14 rounded-2xl glass border border-white/10 flex items-center justify-center text-foreground shadow-lg flex-shrink-0">
-                  {step.icon}
-                </div>
-                <div>
-                  <div className="font-bold text-sm">{step.label}</div>
-                  <div className="text-xs text-muted-foreground">{step.desc}</div>
-                </div>
-              </motion.div>
-            ))}
+            <div className="flex flex-wrap gap-1.5">
+              {profile.currentlyLearning.map((item) => (
+                <span
+                  key={item}
+                  className="font-mono text-[10.5px] px-2.5 py-1 rounded bg-[#D9A043]/[0.08] border border-[#D9A043]/30 text-[#E8C88B]"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
           </div>
-        </motion.div>
-
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 flex flex-wrap justify-center gap-3 max-w-3xl mx-auto"
-        >
-          {["Linux", "Docker", "CI/CD", "GitHub Actions", "AWS", "Automation", "n8n"].map((tech) => (
-            <span key={tech} className="px-4 py-2 bg-white/5 border border-white/5 rounded-full text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-default">
-              {tech}
-            </span>
-          ))}
-        </motion.div>
+        </div>
       </div>
     </section>
   );
